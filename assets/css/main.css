@@ -1,0 +1,311 @@
+body{
+  font-family: Inter, sans-serif;
+}
+*::selection{
+  background-color: var(--as-violet500);
+  color: var(--as-white);
+}
+/* ? Sections ##############################################################################################################################################################################################################################################################################################################################################################################################################################*/
+
+/* * Start Nav section * */
+#navbar{
+  border-bottom-color: rgba(229, 231, 235, 0.5) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: #ffffff6a;
+}
+.logo-icon{
+  width: 44px;
+  aspect-ratio: 1/1;
+  background-image: linear-gradient(to right bottom, oklch(0.541 0.281 293.009) 0%, oklch(0.511 0.262 276.966) 100%);
+    box-shadow: 0px 4px 8px 0px oklch(60.056% 0.24259 293.89 / 0.31);
+
+}
+
+.avatar-img{
+  width: 36px;
+}
+
+.nav-icon{
+  width: 40px;
+  height: 40px;
+}
+
+.nav-button{
+  height: 40px;
+  background-image: linear-gradient(to right, oklch(0.541 0.281 293.009) 0%, oklch(0.511 0.262 276.966) 100%);
+  transition: .3s all;
+}
+.nav-button:hover{
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 16px 0px oklch(60.056% 0.24259 293.89 / 0.31);
+}
+
+.nav-icon:hover{
+  background-color: var(--as-gray100);
+  
+}
+.nav-icon:hover i{
+  color: var(--as-gray700);
+  
+}
+
+
+/* * End Nav section * */
+
+/* * Start Main section * */
+main{
+  background-color: #f8fafc;
+}
+
+#statistics .icon-1{
+  background-image: linear-gradient(to right bottom, oklch(0.623 0.214 259.815) 0%, oklch(0.546 0.245 262.881) 100%);
+  box-shadow: 0px 4px 8px 0px oklch(62.078% 0.20567 259.002 / 0.253);
+  min-width: 44px;
+  height: 44px;
+}
+#statistics .icon-2{
+  background-image: linear-gradient(to right bottom, oklch(0.828 0.189 84.429) 0%, oklch(0.705 0.213 47.604) 100%);
+  box-shadow: 0px 4px 8px 0px oklch(76.9% 0.17337 64.355 / 0.252);
+  min-width: 44px;
+  height: 44px;
+}
+#statistics .icon-3{
+  background-image: linear-gradient(to right bottom, oklch(0.645 0.246 16.439) 0%, oklch(0.577 0.245 27.325) 100%);
+  box-shadow: 0px 4px 8px 0px oklch(64.382% 0.24527 15.909 / 0.255);
+  min-width: 44px;
+  height: 44px;
+}
+#statistics .item .inner{
+  transition: 0.3s all;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1) ;
+}
+#statistics .item .inner:hover{
+ transform: scale(1.01);
+ box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.1) ;
+}
+/* ? Start left Main section * */
+#searchInput{
+  padding: 14px 52px;
+}
+#searchInput:focus{
+  border-color: var(--as-violet500);
+  box-shadow: 0px 0px 0px 2px oklch(60.056% 0.24259 293.89 / 0.205);
+}
+#searchInput::placeholder{
+  color:var(--as-gray400);
+}
+
+.inner-profile{
+  width: 56px;
+  height: 56px;
+  /* background-image: linear-gradient(145deg, var(--as-amber500)  , var(--as-orange500) 60% ); */
+}
+.favorite-icon, .emergency-icon{
+  width: 24px;
+  height: 24px;
+  
+}
+.favorite-icon{
+  transform: translate(4px,-6px);
+}
+.emergency-icon{
+  transform: translate(4px,6px);
+}
+.favorite-icon i, .emergency-icon i{
+  line-height: 24px;
+  font-size: 8px;
+}
+.inner-header>div.position-relative{
+  width: fit-content;
+
+}
+.phone-container>div, .email-container>div , .location-container>div{
+  width: 24px;
+  height: 24px;
+}
+.inner-tags{
+  width: fit-content;
+}
+.contact-item .inner{
+  transition: 0.3s all;
+  /* cursor: pointer; */
+}
+.contact-item .inner:hover{
+  transform: scale(1.01);
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.152) !important;
+}
+.fleft-icon1, .fleft-icon2{
+  cursor: pointer;
+}
+.fleft-icon1:hover{
+  background-color: var(--as-emerald100) !important ;
+}
+.fleft-icon2:hover{
+    background-color: var(--as-violet100) !important ;
+
+}
+.fright-icon1:has(>.d-block.fa-solid){
+    background-color: var(--as-amber50) !important ;
+
+}
+.fright-icon2:has(>.d-block.fa-solid){
+    background-color: var(--as-rose50) !important ;
+
+}
+.fright-icon1:has(>.d-block.fa-solid):hover{
+    background-color: var(--as-amber100) !important ;
+
+}
+.fright-icon2:has(>.d-block.fa-solid):hover{
+    background-color: var(--as-rose100) !important ;
+
+}
+
+.fright-icon1:hover, .fright-icon2:hover{
+  background-color: var(--as-gray100) !important ;
+}
+.fright-icon1:hover i{
+  color: var(--as-amber400) !important ;
+}
+.fright-icon2:hover i{
+  color: var(--as-rose500) !important ;
+
+}
+.fright-icon3:hover{
+    background-color: var(--as-indigo100) !important ;
+
+}
+.fright-icon3:hover i{
+    color: var(--as-indigo600) !important ;
+
+}
+.fright-icon4:hover{
+      background-color: var(--as-rose100) !important ;
+
+}
+.fright-icon4:hover i {
+    color: var(--as-rose600) !important ;
+
+}
+
+.Friends{
+  background-color: var(--as-emerald100);
+  color: var(--as-green600);
+}
+.School{
+  background-color: var(--as-amber100);
+  color: var(--as-amber700);
+}
+.Family{
+  background-color: var(--as-blue100);
+  color: var(--as-blue700);
+}
+.Work{
+  background-color: var(--as-violet100);
+  color: var(--as-violet700);
+}
+.Other{
+  background-color: var(--as-gray100);
+  color: var(--as-gray700);
+}
+
+.is-invalid{
+  border-color: var(--as-rose500) !important;
+  box-shadow: none;
+}
+
+/* ? End left Main section * */
+/* ? Start Right Main section * */
+
+#favorites header .icon-2{
+  background-image: linear-gradient(to right bottom, oklch(0.828 0.189 84.429) 0%, oklch(0.705 0.213 47.604) 100%);
+  box-shadow: 0px 4px 8px 0px oklch(76.9% 0.17337 64.355 / 0.252);
+  min-width: 32px;
+  height: 32px;
+}
+#emergency header .icon-3{
+  background-image: linear-gradient(to right bottom, oklch(0.645 0.246 16.439) 0%, oklch(0.577 0.245 27.325) 100%);
+  box-shadow: 0px 4px 8px 0px oklch(64.382% 0.24527 15.909 / 0.255);
+  min-width: 32px;
+  height: 32px;
+}
+
+.favorites-content .inner-profile{
+  width: 40px;
+  height: 40px;
+}
+.emergency-content .inner-profile{
+  width: 40px;
+  height: 40px;
+}
+.favorites-item{
+  cursor: pointer;  
+}
+.emergency-item{
+  cursor: pointer;  
+}
+.favorites-item:hover>div{
+  background-color: var(--as-amber50) !important ;
+  border-color: var(--as-amber200) !important ;  
+}
+.emergency-item:hover>div{
+  background-color: var(--as-rose50) !important;
+  border-color: var(--as-rose200) !important ;  
+}
+
+/* ? End Right Main section * */
+/* * End Main section * */
+
+/* * Model */
+.user-icon{
+  background-image: linear-gradient(to right bottom, oklch(0.707 0.165 254.624) 0%, oklch(0.546 0.245 262.881) 100%);
+  width: 96px;
+  height: 96px;
+}
+.modal-body input:focus, .modal-body select:focus,.modal-body textarea:focus{
+  background-color: white;
+    border-color: var(--as-violet500);
+  box-shadow: 0px 0px 0px 2px oklch(60.056% 0.24259 293.89 / 0.205);
+
+}
+.modal-body textarea{
+  resize: none;
+}
+.modal-body .photo-btn:hover{
+  background-color: var(--as-gray200) !important;
+}
+.modal-body input[type="checkbox"]{
+  width: 20px;
+  height: 20px;
+}
+.modal-body div:has(input[type="checkbox"]):hover label{
+color: var(--as-gray700);
+  
+}
+.modal-body{
+  max-height: 620px;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none; 
+
+  -ms-overflow-style: none; 
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+/* * animation ##############################################################################################################################################################################################################################################################################################################################################################################################################################*/
+
+
+/* * media ##############################################################################################################################################################################################################################################################################################################################################################################################################################*/
+
+@media screen and (min-width:768px) {
+  .avatar-img{
+    width: 44px;
+  }
+}
