@@ -298,7 +298,7 @@ function displayContact(list) {
                             ></i>
                           </button>
                           <button
-                            onclick="deleteContact(${i})"
+                            onclick="deleteContact('${list[i].phone}')"
                             class="fright-icon4 border-0 bg-transparent p-2 rounded-2 d-flex justify-content-center align-items-center"
                           >
                             <i
@@ -316,6 +316,12 @@ function displayContact(list) {
   contacts.innerHTML = cartona;
       if(list == ""){
        emptyList()
+        total.innerText = contactList.length;
+        favoritesNum.innerText = favoriteList.length;
+        emergencyNum.innerText = emergencyList.length;
+        displayList('favorites-list', favoriteList)
+        displayList('emergency-list', emergencyList)
+
       return
     }
   displayList('favorites-list', favoriteList)
@@ -440,19 +446,19 @@ function getInitials(fullName){
   }
 }
 function toggleFavorites(index){
-  console.log(favoriteList.indexOf(contactList[index]))
-  console.log(contactList[index])
-  console.log(favoriteList.includes(contactList[index]))
+  // console.log(favoriteList.indexOf(contactList[index]))
+  // console.log(contactList[index])
+  // console.log(favoriteList.includes(contactList[index]))
   if(favoriteList.includes(contactList[index])){
     contactList[index].inFavorites = false
     favoriteList.splice(favoriteList.indexOf(contactList[index]),1)
   }else{
-    console.log("??");
+    // console.log("??");
     
     contactList[index].inFavorites = true
     favoriteList.push(contactList[index])
   }
-  console.log("favoriteList",favoriteList)
+  // console.log("favoriteList",favoriteList)
   
     localStorage.setItem('contactList',JSON.stringify(contactList));
 
@@ -466,7 +472,7 @@ function toggleEmergency(index){
     contactList[index].inEmergency = true
     emergencyList.push(contactList[index])
   }
-  console.log("emergencyList:",emergencyList)
+  // console.log("emergencyList:",emergencyList)
   localStorage.setItem('contactList',JSON.stringify(contactList));
   displayContact(contactList)
   
@@ -487,7 +493,7 @@ function updateContact(index){
   
 }
 function updateOldContact(){
-  console.log("hi")
+  // console.log("hi")
   var index = updatedContactValue;
   contactList[index].fullName = nameInput.value;
   contactList[index].phone = phoneInput.value;
@@ -501,14 +507,14 @@ function updateOldContact(){
   }else if(!favCheckbox.checked && favoriteList.includes(contactList[index])){
     favoriteList.splice(favoriteList.indexOf(contactList[index]),1)
   }
-  console.log(favoriteList)
+  // console.log(favoriteList)
   contactList[index].inEmergency = emergCheckbox.checked;
   if(emergCheckbox.checked && !emergencyList.includes(contactList[index])){
     emergencyList.push(contactList[index])
   }else if(!emergCheckbox.checked && emergencyList.includes(contactList[index])){
     emergencyList.splice(emergencyList.indexOf(contactList[index]),1)
   }
-  console.log(emergencyList)
+  // console.log(emergencyList)
     localStorage.setItem('contactList',JSON.stringify(contactList));
     closeBtn.click()
   displayContact(contactList)
@@ -522,7 +528,7 @@ function updateOldContact(){
   });
 }
 
-function deleteContact(index){
+function deleteContact(x){
   Swal.fire({
     title: "Are you sure?",
     text: "You won't be able to revert this!",
@@ -538,23 +544,44 @@ function deleteContact(index){
         text: "Your file has been deleted.",
         icon: "success"
       });
-      if(favoriteList.includes(contactList[index])){
-        favoriteList.splice(favoriteList.indexOf(contactList[index]),1)
+
+      var itemIndex = getIndex(contactList, x)
+      console.log(x)
+      console.log(itemIndex)
+      console.log(contactList[itemIndex])
+      if(favoriteList.includes(contactList[itemIndex])){
+        favoriteList.splice(favoriteList.indexOf(contactList[itemIndex]),1)
         favoritesNum.innerText = favoriteList.length;
         
       }
-      if(emergencyList.includes(contactList[index])){
-        emergencyList.splice(emergencyList.indexOf(contactList[index]),1)
+      if(emergencyList.includes(contactList[itemIndex])){
+        emergencyList.splice(emergencyList.indexOf(contactList[itemIndex]),1)
         emergencyNum.innerText = emergencyList.length;
       }
-      contactList.splice(contactList[index],1)
+      contactList.splice(itemIndex,1)
       localStorage.setItem('contactList',JSON.stringify(contactList));
-      displayContact(contactList)
+      // displayContact(contactList)
+      search(searchInput.value)
     }
   });
-
-
+  
+  
 }
+
+function getIndex(list, phone){
+  for(var x = 0; x<list.length ; x++){
+    console.log(list[x].phone.includes(phone),list[x].phone, phone , x)
+    if(list[x].phone.includes(phone)){
+      console.log(x)
+      return x
+    }
+
+  }
+  
+  
+}
+
+
 function clear(){
   nameInput.value =""
   phoneInput.value =""
@@ -578,7 +605,7 @@ function search(value){
      var isIncludedemail =   contactList[i].email.toLowerCase().includes(value)
     if (isIncludedName || isIncludedPhone || isIncludedemail ){
       searchList.push(contactList[i])
-      console.log(searchList)
+      // console.log(searchList)
     }
   }
   
@@ -611,7 +638,7 @@ function validation(id){
 
   
 
-  console.log(input)
+  // console.log(input)
   removeValidation(input, error)
   if(input){
       if(patterns[id].test(input.value) || input.value == ""){
@@ -647,12 +674,3 @@ function randomColor(){
         Math.random() * colorList.length + 0
       );
 }
-
-/*
-const myModal = document.getElementById('myModal')
-const myInput = document.getElementById('myInput')
-
-myModal.addEventListener('shown.bs.modal', () => {
-  myInput.focus()
-})
-*/
